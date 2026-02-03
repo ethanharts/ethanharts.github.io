@@ -1,0 +1,721 @@
+:root {
+  --bg: #0f172a;
+  --bg-alt: #020617;
+  --card-bg: #1e293b;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --border-subtle: rgba(148, 163, 184, 0.4);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.9);
+}
+
+/* Local font (from /FONTS/gondens-demo.zip) */
+@font-face {
+  font-family: "Gondens";
+  src: url("Gondens DEMO.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gondens";
+  src: url("Gondens DEMO.otf") format("opentype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Local font (from /FONTS/asher-punk-demo-version.zip) */
+@font-face {
+  font-family: "Asher Punk";
+  src: url("Asher Punk Demo Version.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Asher Punk";
+  src: url("Asher Punk Demo Version.otf") format("opentype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Local font (from /FONTS/wolfskin.zip) */
+@font-face {
+  font-family: "Wolfskin";
+  src: url("Wolfskin.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Wolfskin";
+  src: url("Wolfskin.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Local font (from /FONTS/obrigado font.zip) */
+@font-face {
+  font-family: "Obrigado";
+  src: url("ObrigadoW00-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Obrigado";
+  src: url("ObrigadoW00-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Local font (from /FONTS/animal 2 font.zip) */
+@font-face {
+  font-family: "VTKS Animal 2";
+  src: url("VtksAnimal2-z9PL.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "VTKS Animal 2";
+  src: url("VtksAnimal2-z9PL.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Local font (from /FONTS/lexographer.zip) */
+@font-face {
+  font-family: "Lexographer";
+  src: url("lexo.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lexographer";
+  src: url("lexo.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Obrigado", "Wolfskin", "Asher Punk", "Gondens", "Lexographer",
+    "lexographer", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  /* Heavier overall look */
+  font-weight: 900;
+  /* Allow faux bold if the font file has only one weight */
+  font-synthesis: weight;
+  /* Keep all writing in caps */
+  text-transform: uppercase;
+  color: rgba(249, 250, 251, 0.92);
+  background-color: #000;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-shell {
+  flex: 1;
+}
+
+/* Hero (home page) */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0;
+}
+
+.hero-slides {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: calc(92% + 10px) 70%;
+  background-repeat: no-repeat;
+  background-color: #000;
+  opacity: 0;
+  transition: none;
+}
+
+.hero-slide--almada {
+  background-position: calc(84% + 10px) 70%;
+}
+
+.hero-slide--caparica {
+  background-position: calc(100% + 20px) 70%;
+}
+
+.hero-slide--green {
+  background-position: calc(100% + 10px) 70%;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: none;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  padding: 2.5rem 1.75rem 4rem;
+  text-align: center;
+  color: rgba(249, 250, 251, 0.92);
+  display: flex;
+  flex-direction: column;
+  min-height: 55svh;
+}
+
+.hero-kicker {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  opacity: 0.8;
+}
+
+.hero h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2.4rem, 4vw, 3.2rem);
+  letter-spacing: 0.35em;
+}
+
+.hero-subtitle {
+  margin: 0 0 1.8rem;
+  font-size: 1.05rem;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0.9;
+}
+
+.hero-button {
+  display: inline-block;
+  padding: 0.2rem 0.2rem;
+  color: rgba(249, 250, 251, 0.92);
+  text-decoration: none;
+  font-size: 1.6rem;
+  letter-spacing: 0.08em;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transition: transform 160ms ease-out, color 160ms ease-out;
+  will-change: transform;
+  pointer-events: auto;
+}
+
+.hero-button:hover,
+.hero-button:focus-visible {
+  color: rgba(249, 250, 251, 0.75);
+  outline: none;
+}
+
+/* Home (title) page: black text over cover photos */
+.home-page .hero-content {
+  color: rgba(249, 250, 251, 0.92);
+}
+
+.title-stack {
+  position: relative;
+  width: min(820px, 92vw);
+  margin: 0 auto;
+}
+
+.home-page .hero-content h1 {
+  margin-top: -44px;
+  transform: translateX(6px);
+  /* Thicken the font slightly (crisp, not blurry) */
+  text-shadow:
+    0.6px 0 0 currentColor,
+    -0.6px 0 0 currentColor,
+    0 0.6px 0 currentColor,
+    0 -0.6px 0 currentColor;
+}
+
+.home-page .hero-button {
+  color: rgba(249, 250, 251, 0.92);
+  text-shadow:
+    0.5px 0 0 currentColor,
+    -0.5px 0 0 currentColor,
+    0 0.5px 0 currentColor,
+    0 -0.5px 0 currentColor;
+}
+
+.home-page .hero-button:hover,
+.home-page .hero-button:focus-visible {
+  color: rgba(249, 250, 251, 0.75);
+}
+
+/* Animated menu (home page) */
+.compass-menu {
+  /* Anchor under title, but don't change layout when opening */
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 2px);
+  transform: translateX(-50%);
+  /* Keep a constant box so nothing shifts when opening */
+  width: min(820px, 92vw);
+  height: 420px;
+  /* Anchor point (logo center) inside the box */
+  --anchor-y: 22px;
+  margin: 0;
+  overflow: visible;
+}
+
+.compass-button {
+  position: absolute;
+  left: 50%;
+  top: var(--anchor-y);
+  transform: translate(-50%, -50%);
+  border: none;
+  background: none;
+  padding: 0.15rem;
+  color: #7a0b0b;
+  cursor: pointer;
+}
+
+.compass-icon {
+  width: 46px;
+  height: 46px;
+  display: block;
+  object-fit: contain;
+}
+
+.compass-link {
+  position: absolute;
+  left: 50%;
+  top: var(--anchor-y);
+  transform: translate(-50%, -50%) scale(0.98);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 520ms ease-out,
+    opacity 420ms ease-out,
+    color 180ms ease-out;
+}
+
+.compass-menu.is-open .compass-link,
+.compass-menu:focus-within .compass-link {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Wide “V” branching positions */
+.compass-link--food {
+  --x: -340px;
+  --y: 250px;
+}
+
+.compass-link--people {
+  --x: 340px;
+  --y: 250px;
+}
+
+.compass-link--places {
+  --x: 0px;
+  --y: 250px;
+}
+
+.compass-menu.is-open .compass-link--food,
+.compass-menu:focus-within .compass-link--food,
+.compass-menu.is-open .compass-link--people,
+.compass-menu:focus-within .compass-link--people,
+.compass-menu.is-open .compass-link--places,
+.compass-menu:focus-within .compass-link--places {
+  transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1);
+}
+
+.compass-menu.is-open .compass-link:hover,
+.compass-menu:focus-within .compass-link:hover {
+  transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.06);
+}
+
+/* Mobile: keep it clean and readable */
+@media (max-width: 760px) {
+  .compass-menu {
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 10px);
+    transform: translateX(-50%);
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: min(92vw, 520px);
+  }
+
+  .compass-button {
+    position: static;
+    transform: none;
+    margin-bottom: 0.25rem;
+  }
+
+  .compass-link {
+    position: static;
+    transform: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .compass-menu.is-open .compass-link,
+  .compass-menu:focus-within .compass-link {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .compass-menu.is-open .compass-link:hover,
+  .compass-menu:focus-within .compass-link:hover {
+    transform: scale(1.04);
+  }
+}
+
+.site-footer {
+  text-align: center;
+  padding: 1.25rem 1rem;
+  color: rgba(249, 250, 251, 0.7);
+  border-top: none;
+  background: none;
+}
+
+.home-page .site-footer {
+  color: rgba(249, 250, 251, 0.7);
+}
+
+.gallery-page .site-footer {
+  color: rgba(249, 250, 251, 0.7);
+}
+
+/* Home page footer pinned over the hero */
+
+.home-page {
+  background-color: #000;
+}
+
+.home-page .site-footer {
+  color: rgba(249, 250, 251, 0.7);
+}
+
+.home-page .site-footer p {
+  margin: 0;
+}
+
+/* Gallery layout (Food / People / Places) */
+
+.gallery-page {
+  background-color: #000;
+  color: rgba(249, 250, 251, 0.92);
+}
+
+.gallery-page .site-footer {
+  color: rgba(249, 250, 251, 0.7);
+}
+
+/* Make room so fixed items don't cover last row */
+.gallery-page .page-shell {
+  padding-bottom: 5rem;
+}
+
+.gallery-page .site-footer p {
+  margin: 0;
+}
+
+.page-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 2.5rem;
+  flex: 1;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.75rem;
+  gap: 1rem;
+}
+
+/* Gallery pages: tighten space between title and photos */
+.gallery-page header .page-shell {
+  padding-bottom: 0.75rem;
+  padding-top: 0.75rem;
+}
+
+.gallery-page main.page-shell {
+  padding-top: 0.75rem;
+}
+
+.gallery-page .page-header {
+  margin-bottom: 0.75rem;
+}
+
+.gallery-page .page-header {
+  justify-content: center;
+}
+
+.gallery-page .page-header > div {
+  width: 100%;
+  text-align: center;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 2.4vw, 2.3rem);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  border-radius: 0;
+  border: none;
+  padding: 0.2rem 0.35rem;
+  font-size: 1.25rem;
+  color: rgba(249, 250, 251, 0.92);
+  text-decoration: none;
+  background: none;
+  backdrop-filter: none;
+  opacity: 0.35;
+  transform: scale(1);
+  transform-origin: left top;
+  transition: opacity 160ms ease-out, transform 160ms ease-out;
+  font-family: inherit;
+  font-weight: 900;
+  line-height: 1;
+  /* Match the thicker “ink” style */
+  text-shadow:
+    0.6px 0 0 currentColor,
+    -0.6px 0 0 currentColor,
+    0 0.6px 0 currentColor,
+    0 -0.6px 0 currentColor;
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+  opacity: 1;
+  transform: scale(1.12);
+  outline: none;
+}
+
+/* Gallery pages: back arrow in top-left */
+.gallery-page .back-link {
+  position: fixed;
+  left: 12px;
+  top: 10px;
+  z-index: 3;
+  font-size: 2.2rem;
+}
+
+.page-intro {
+  max-width: 650px;
+  margin-bottom: 1.75rem;
+  color: var(--muted);
+}
+
+.gallery-grid {
+  column-count: 3;
+  column-gap: 1.25rem;
+}
+
+.gallery-item {
+  background: transparent;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  margin-bottom: 1.25rem;
+  break-inside: avoid;
+  position: relative;
+}
+
+.gallery-image-wrapper {
+  position: relative;
+}
+
+.gallery-image-wrapper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.gallery-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.6rem 0.65rem 0.7rem;
+  text-align: left;
+  text-transform: none;
+  font-weight: 400;
+  font-family: inherit;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0));
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 160ms ease-out, transform 160ms ease-out;
+  pointer-events: none;
+}
+
+.gallery-item:hover .gallery-caption,
+.gallery-item:focus-within .gallery-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gallery-caption h2 {
+  margin: 0 0 0.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.gallery-caption p {
+  margin: 0;
+  font-size: 1rem;
+  color: rgba(249, 250, 251, 0.9);
+}
+
+/* Phones/tablets: no hover, so show captions normally */
+@media (hover: none) {
+  .gallery-caption {
+    position: static;
+    padding: 0.4rem 0 1rem;
+    background: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+    pointer-events: auto;
+  }
+}
+
+/* Lightbox (click photo to view larger) */
+
+body.lightbox-open {
+  overflow: hidden;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(0, 0, 0, 0.92);
+}
+
+.lightbox-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 95vw;
+  max-height: 95vh;
+}
+
+.lightbox-content img {
+  display: block;
+  max-width: 95vw;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  cursor: zoom-out;
+}
+
+.lightbox-caption {
+  color: rgba(249, 250, 251, 0.9);
+  font-size: 1rem;
+  text-align: center;
+  max-width: 80ch;
+  text-transform: none;
+  font-family: inherit;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  border: none;
+  background: none;
+  color: rgba(249, 250, 251, 0.9);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Responsive tweaks */
+
+@media (max-width: 900px) {
+  .home-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gallery-grid {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .gallery-page .page-header {
+    align-items: center;
+  }
+
+  .gallery-grid {
+    column-count: 1;
+  }
+}
+

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>People I&apos;ve Met – MAXHART</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="gallery-page">
+  <header class="site-header">
+    <div class="page-shell">
+      <div class="page-header">
+        <div>
+          <h1>People I&apos;ve Met</h1>
+        </div>
+        <a class="back-link" href="index.html" aria-label="Back to home">←</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="gallery-grid">
+      <article class="gallery-item">
+        <div class="gallery-image-wrapper">
+          <img src="photos/people/Barreiro Kid.jpg" alt="Barreiro Kid" />
+        </div>
+        <div class="gallery-caption">
+          <p>Barreiro Kid</p>
+        </div>
+      </article>
+
+      <article class="gallery-item">
+        <div class="gallery-image-wrapper">
+          <img src="photos/people/Chicken Tenders.JPG" alt="Chicken Tenders" />
+        </div>
+        <div class="gallery-caption">
+          <p>Chicken Tenders</p>
+        </div>
+      </article>
+
+      <article class="gallery-item">
+        <div class="gallery-image-wrapper">
+          <img src="photos/people/Goodbye Ivandro.jpg" alt="Goodbye Ivandro" />
+        </div>
+        <div class="gallery-caption">
+          <p>Goodbye Ivandro</p>
+        </div>
+      </article>
+
+      <article class="gallery-item">
+        <div class="gallery-image-wrapper">
+          <img src="photos/people/Irmão and Irmã Nascimento.jpg" alt="Irmão and Irmã Nascimento" />
+        </div>
+        <div class="gallery-caption">
+          <p>Irmão and Irmã Nascimento</p>
+        </div>
+      </article>
+
+      <article class="gallery-item">
+        <div class="gallery-image-wrapper">
+          <img src="photos/people/Ivandro.jpg" alt="Ivandro" />
+        </div>
+        <div class="gallery-caption">
+          <p>Ivandro</p>
+        </div>
+      </article>
+
+      <article class="gallery-item">
+        <div class="gallery-image-wrapper">
+          <img src="photos/people/Jasmin´s Baptism.JPG" alt="Jasmin´s Baptism" />
+        </div>
+        <div class="gallery-caption">
+          <p>Jasmin&apos;s Baptism</p>
+        </div>
+      </article>
+
+      <article class="gallery-item">
+        <div class="gallery-image-wrapper">
+          <img src="photos/people/Mauro.JPG" alt="Mauro" />
+        </div>
+        <div class="gallery-caption">
+          <p>Mauro</p>
+        </div>
+      </article>
+
+      <article class="gallery-item">
+        <div class="gallery-image-wrapper">
+          <img src="photos/people/Zano with Pigeon.JPG" alt="Zano with Pigeon" />
+        </div>
+        <div class="gallery-caption">
+          <p>Zano with Pigeon</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>MAXHART</p>
+  </footer>
+
+  <script>
+    (() => {
+      const images = document.querySelectorAll(".gallery-grid img");
+      if (!images.length) return;
+
+      let overlay = null;
+      let previouslyFocused = null;
+
+      const close = () => {
+        if (!overlay) return;
+        overlay.remove();
+        overlay = null;
+        document.body.classList.remove("lightbox-open");
+        document.removeEventListener("keydown", onKeyDown);
+        if (previouslyFocused && typeof previouslyFocused.focus === "function") {
+          previouslyFocused.focus();
+        }
+      };
+
+      const onKeyDown = (e) => {
+        if (e.key === "Escape") close();
+      };
+
+      const open = (img) => {
+        close();
+        previouslyFocused = document.activeElement;
+
+        const src = img.getAttribute("src") || "";
+        const alt = img.getAttribute("alt") || "";
+        const captionEl = img.closest(".gallery-item")?.querySelector(".gallery-caption");
+        const captionText = captionEl ? captionEl.textContent.trim() : "";
+
+        overlay = document.createElement("div");
+        overlay.className = "lightbox";
+        overlay.setAttribute("role", "dialog");
+        overlay.setAttribute("aria-modal", "true");
+
+        const closeBtn = document.createElement("button");
+        closeBtn.className = "lightbox-close";
+        closeBtn.type = "button";
+        closeBtn.setAttribute("aria-label", "Close");
+        closeBtn.textContent = "×";
+
+        const content = document.createElement("div");
+        content.className = "lightbox-content";
+
+        const bigImg = document.createElement("img");
+        bigImg.src = src;
+        bigImg.alt = alt;
+
+        content.appendChild(bigImg);
+
+        if (captionText) {
+          const caption = document.createElement("div");
+          caption.className = "lightbox-caption";
+          caption.textContent = captionText;
+          content.appendChild(caption);
+        }
+
+        overlay.appendChild(closeBtn);
+        overlay.appendChild(content);
+
+        overlay.addEventListener("click", close);
+        content.addEventListener("click", (e) => e.stopPropagation());
+        closeBtn.addEventListener("click", close);
+
+        document.body.appendChild(overlay);
+        document.body.classList.add("lightbox-open");
+        document.addEventListener("keydown", onKeyDown);
+        closeBtn.focus();
+      };
+
+      images.forEach((img) => {
+        img.addEventListener("click", () => open(img));
+      });
+    })();
+  </script>
+</body>
+</html>
+

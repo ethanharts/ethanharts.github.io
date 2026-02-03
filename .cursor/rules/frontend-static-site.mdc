@@ -1,0 +1,50 @@
+---
+description: Frontend rules for MAXHART static site (HTML/CSS/JS)
+alwaysApply: true
+---
+
+# Frontend rules (MAXHART)
+
+## Project type
+
+- This is a **static website** (no backend).
+- **No authentication, database, or server code** unless explicitly requested.
+- Prefer **simple file-based content** (HTML/CSS/JS + optional JSON/markdown).
+- Keep the structure **flat and easy to understand**.
+
+## UI/UX
+
+- Prioritize **readability**, **clean layout**, and **mobile responsiveness**.
+- Gallery layout should be **responsive** and **visually calm**.
+- Keep styling **simple and consistent** across pages.
+
+## JavaScript
+
+- Use **minimal JavaScript** (only when needed for UX, e.g., slideshow).
+- Avoid unnecessary frameworks or libraries.
+- Do **not** add animations or effects unless explicitly requested.
+
+## CSS
+
+- Keep CSS **well-organized** and easy to scan.
+- Prefer reusable classes over one-off styling.
+- Do **not** add animations or effects unless explicitly requested.
+
+## Photos & galleries
+
+- Photos should be **easy to add or remove** (prefer simple lists / content files over hard-to-maintain markup).
+
+## Change discipline
+
+- Do **not** refactor large portions of the project without permission.
+- Explain changes before making **architectural decisions**.
+- Prefer **simple solutions** over clever ones.
+- Ask before introducing **new files, folders, or dependencies**.
+
+## Project structure (follow this)
+
+- `/photos` -> image files
+- `/experiences` -> markdown or JSON entries
+- `/css` -> styles
+- `/js` -> minimal scripts
+- `index.html`
